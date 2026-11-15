@@ -2,6 +2,8 @@
 
 現段階で記載するものは、あくまでもMVP開発時点での内容。
 
+画面デザインは [Figma](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=11-2) を参照。
+
 ## 1. ログイン前の画面
 
 ログイン前にしか表示されない画面。
