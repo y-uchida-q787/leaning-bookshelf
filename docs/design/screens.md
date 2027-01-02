@@ -6,7 +6,7 @@
 
 ## 共通ヘッダー・フッター
 
-ログインページにはヘッダー・フッターを表示しない。エラーページでは「5. システム関連」に記載した専用ヘッダーのみを表示する。
+ログインページではロゴのみのヘッダーと共通フッターを表示し、タブは表示しない。エラーページでは「5. システム関連」に記載した専用ヘッダーのみを表示する。
 
 - ヘッダー左に「学びの本棚」のロゴを置き、その下に小さく「Learning Bookshelf」と表示する。
 - ヘッダー右には、ログイン前は「ログイン」、ログイン後はユーザーアイコン・マイページ・ログアウトを表示する。ログアウトはその場で実行する。
@@ -23,8 +23,9 @@
 
 ### 1.1 ログインページ
 
-Google アカウントでログインする。  
-（X、Facebook でのログインは後に作成）
+[PC版デザイン（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=11-3)
+
+白く薄めた図書館の背景に、見出し「ログイン」、説明文、「Google でログイン」ボタンを中央のカードにまとめる。ヘッダーのロゴからトップページへ戻れる。XやFacebookでのログインはMVP後に検討する。
 
 ## 2. ログインしなくても使用できる画面(ログイン後も使用可能)
 
@@ -85,30 +86,50 @@ Google アカウントでログインする。
 
 ### 2.4 書籍検索
 
+[本棚表示（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=11-7) ／ [リスト表示（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=136-2477)
+
 書籍検索と書籍詳細には楽天ブックスAPIを使用する。将来的にAmazonアソシエイトが利用できる場合は移行を検討する。
 
-検索結果から「2.5 書籍詳細」へ移動できる。ログイン後は検索結果から直接「本棚に追加」を選び、追加先の本棚をモーダルで選択できる。
+- 書籍名・著者名・ISBNで検索し、件数、表示順、表示切り替え、ページ送りを表示する。
+- 初期表示は本棚とする。木製の棚に仕切りを設けず、PC版では表紙を5冊ずつ2段に並べる。表紙にマウスを合わせると書籍名、著者、出版社、発売日を表示する。
+- リスト表示では、表紙と書誌情報を1冊ずつ縦に並べる。
+- どちらの表示からも「2.5 書籍詳細」へ移動できる。ログイン後は表紙のプレビューやリストから直接「本棚に追加」を選べる。
+
+#### 本棚への追加モーダル（2.4・2.5 共通）
+
+[本棚への追加（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=147-1569) ／ [本棚の選択（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=150-1721)
+
+- 対象の表紙、書籍名、著者、出版社を表示する。追加先の本棚とカテゴリはそれぞれ1つずつ選ぶ。
+- 本棚の選択欄には本棚名、公開状態、冊数を表示し、候補が多い場合はスクロールできる。「新しい本棚を作成」から「3.5 本棚作成・編集」へ移動する。
+- カテゴリは任意とし、省略時は「未分類」に追加する。別の本棚にも同じ書籍を追加できる。
 
 ### 2.5 書籍詳細
 
+[PC版デザイン（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=11-8) ／ [書評の追加表示後（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=142-1549)
+
 想定URL（仮） `/books/:id`
 
-ログイン前後で同じ画面・URLを使用する。
+ログイン前後で同じ画面・URLを使用する。ログインせずに書誌情報と公開された評価・コメントを閲覧できる。
 
-- ログイン不要で、楽天ブックスAPIから取得した書籍の基本情報と、公開されている評価・コメントを閲覧できる。
-- ログイン後は「本棚に追加」から書籍検索と同じモーダルを開き、追加先の本棚を選択できる。
-- 本棚に追加せずに自分の読書記録を残すこともできる。読書状況は書籍詳細で登録・変更し、評価・コメントは「3.6 評価・コメント登録モーダル」で入力する。
+- 図書館の背景に不透明度85%のアイボリーの枠を置く。左上にパンくず、上段に表紙、書籍名、著者、出版社、発売日、税込価格を表示する。
+- 下段には平均評価、評価人数、項目別の平均点、コメント・書評一覧を表示する。総合点は3項目の単純平均を仮とする。
+- 書評一覧の末尾に下向き矢印付きの「もっと見る」を置き、同じ画面で追加表示する。
+- ログイン後は「本棚に追加」で追加先を選び、「この書籍の評価を書く」で「3.6 評価・コメント登録モーダル」を開く。本棚に追加する前は詳細画面に読書状況の選択欄を表示しない。本棚に追加せずに読書記録や評価を残すこともできる。
 
 ### 2.6 問い合わせ・問題報告ページ
 
-スレッド形式のページが良いかもしれない。
+[ログイン前（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=11-9) ／ [ログイン後（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=157-2033) ／ [送信完了（ログイン前）（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=157-1811) ／ [送信完了（ログイン後）（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=157-1988)
 
+- タイトルとメッセージを必須とする。ログイン前は返信先メールアドレスも必須とし、ログイン後は入力欄を省いて登録済みのアドレスに返信する旨を案内する。
+- 送信後はフォームを受付完了メッセージに切り替え、「トップページに戻る」を表示する。
+- よくあるお問い合わせが1件以上ある場合は、フォームの右側に質問を並べ、選択すると回答を開閉できる。0件の場合は欄ごと非表示にし、フォームを中央に置く（[ログイン前・FAQなし（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=157-1933) ／ [ログイン後・FAQなし（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=157-2114)）。
+- 質問と回答を登録する[管理画面案](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=158-1833)はMVP対象外。
 
 ## 3. ログイン後に使用できる画面
 
 基本的にはマイページなどのユーザー情報関連ページや、本棚作成に関係するページ。
 
-旧3.7は「2.5 書籍詳細」に統合し、他の画面番号は維持する。
+旧「3.6 書籍登録」は独立画面を設けず、書籍の追加は「2.4」「2.5」「3.5」のモーダルで行う。旧「3.7 書籍詳細」は「2.5 書籍詳細」に統合した。3.6は評価・コメント登録モーダルに使用し、3.7は欠番とする。
 
 ### 3.1 マイページトップ
 
@@ -177,14 +198,18 @@ Google アカウントでログインする。
 
 ### 3.6 評価・コメント登録モーダル
 
-「2.5 書籍詳細」から開く。独立したページや専用URLは設けない。
+[PC版デザイン（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=147-1622)
+
+「2.5 書籍詳細」から開く。独立したページや専用URLは設けない。対象の書籍を表示し、読書状況を選択できる。
 未読・読書中・中断・既読のいずれの状態でも、以下の項目を登録・編集・削除できる。
 
 - 対象レベル（初級、中級、上級、複数選択可）
 - 分かりやすさ（1〜5）
 - 情報の充実度（1〜5）
 - おすすめ度（1〜5）
-- フリーコメント
+- コメント・書評（任意）
+
+評価・コメントの公開範囲は、非公開の本棚にある書籍や本棚に追加していない書籍の扱いを含めて要確認。
 
 ### 3.8 退会確認・完了
 
@@ -218,8 +243,15 @@ Google アカウントでログインする。
 
 ## 4. 規約関連
 
+アイボリーの枠内に目次と本文を左右に並べる。目次から各章へ移動でき、本文は縦にスクロールできる。両ページを相互にリンクし、本文末尾にお問い合わせへのリンクを置く。本文は[公開前の確認用草案](../draft/README.md)とする。
+
 ### 4.1 プライバシーポリシー
+
+[PC版デザイン（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=11-19) ／ [本文の草案](../draft/privacy-policy.md)
+
 ### 4.2 利用規約
+
+[PC版デザイン（Figma）](https://www.figma.com/design/L9oiBkMqYHHvbyJn8VNuh8/learning-bookshelf?node-id=11-20) ／ [本文の草案](../draft/terms-of-use.md)
 
 ## 5. システム関連
 
